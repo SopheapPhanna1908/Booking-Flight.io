@@ -1,0 +1,7 @@
+- [x] Append "# Booking-Flight.io" to README.md
+- [x] Run git init
+- [x] Run git add README.md
+- [x] Run git commit -m "first commit"
+- [x] Run git branch -M main
+- [x] Run git remote add origin https://github.com/SopheapPhanna1908/Booking-Flight.io.git
+- [x] Run git push -u origin main

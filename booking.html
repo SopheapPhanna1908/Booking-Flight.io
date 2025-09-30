@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phann Flight 168 - Book Flight</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <a href="menu.html" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to Menu
+      </a>
+      <div></div>
+    </div>
+    <h1 class="display-4 fw-bold text-dark mb-3">
+      <i class="bi bi-airplane text-warning me-3" style="font-size: 2.5rem;"></i>
+      Phann Flight 168
+    </h1>
+    <p class="lead text-muted mb-0">Your journey begins here. Fill in your details to find your next flight and get AI-powered suggestions for cheaper destinations.</p>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-5">
+          <h3 class="fw-bold mb-2">Book a Flight</h3>
+          <p class="text-muted mb-4">Please fill in the details below to book your flight.</p>
+          
+          <form id="bookingForm">
+            <div class="row g-4">
+              <!-- Passenger Name -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Passenger Name</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                  <input type="text" class="form-control border-start-0 bg-light" placeholder="John Doe" required>
+                </div>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Phone Number</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-telephone text-muted"></i></span>
+                  <input type="tel" class="form-control border-start-0 bg-light" placeholder="(123) 456-7890" required>
+                </div>
+              </div>
+
+              <!-- Flight Number -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Flight Number</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-airplane text-muted"></i></span>
+                  <input type="text" id="flightNumber" class="form-control border-start-0 bg-light" placeholder="e.g., UA234" required>
+                </div>
+              </div>
+
+              <!-- Luggage Weight -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Luggage Weight (kg)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-luggage text-muted"></i></span>
+                  <input type="number" id="luggage" class="form-control border-start-0 bg-light" placeholder="0">
+                </div>
+              </div>
+
+              <!-- Origin -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Origin</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt text-muted"></i></span>
+                  <select id="fromCountry" class="form-select border-start-0 bg-light" required>
+                    <option value="">e.g., SFO</option>
+                    <option value="USA">United States (SFO, LAX, JFK)</option>
+                    <option value="UK">United Kingdom (LHR, LGW)</option>
+                    <option value="France">France (CDG, ORY)</option>
+                    <option value="Germany">Germany (FRA, MUC)</option>
+                    <option value="Japan">Japan (NRT, HND)</option>
+                    <option value="Australia">Australia (SYD, MEL)</option>
+                    <option value="Canada">Canada (YYZ, YVR)</option>
+                    <option value="Italy">Italy (FCO, MXP)</option>
+                    <option value="Spain">Spain (MAD, BCN)</option>
+                    <option value="China">China (PEK, PVG)</option>
+                    <option value="India">India (DEL, BOM)</option>
+                    <option value="Brazil">Brazil (GRU, GIG)</option>
+                    <option value="Mexico">Mexico (MEX, CUN)</option>
+                    <option value="Thailand">Thailand (BKK, DMK)</option>
+                    <option value="Singapore">Singapore (SIN)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Destination -->
+              <div class="col-md-6 position-relative">
+                <label class="form-label fw-medium text-dark">Destination</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-geo-alt-fill text-muted"></i></span>
+                  <select id="toCountry" class="form-select border-start-0 bg-light" required>
+                    <option value="">e.g., LAX</option>
+                    <option value="USA">United States (SFO, LAX, JFK)</option>
+                    <option value="UK">United Kingdom (LHR, LGW)</option>
+                    <option value="France">France (CDG, ORY)</option>
+                    <option value="Germany">Germany (FRA, MUC)</option>
+                    <option value="Japan">Japan (NRT, HND)</option>
+                    <option value="Australia">Australia (SYD, MEL)</option>
+                    <option value="Canada">Canada (YYZ, YVR)</option>
+                    <option value="Italy">Italy (FCO, MXP)</option>
+                    <option value="Spain">Spain (MAD, BCN)</option>
+                    <option value="China">China (PEK, PVG)</option>
+                    <option value="India">India (DEL, BOM)</option>
+                    <option value="Brazil">Brazil (GRU, GIG)</option>
+                    <option value="Mexico">Mexico (MEX, CUN)</option>
+                    <option value="Thailand">Thailand (BKK, DMK)</option>
+                    <option value="Singapore">Singapore (SIN)</option>
+                  </select>
+                  <button type="button" class="btn btn-link position-absolute" style="right: 40px; top: 50%; transform: translateY(-50%); z-index: 10;">
+                    <i class="bi bi-lightbulb text-warning"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Departure Date -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Departure Date</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-calendar text-muted"></i></span>
+                  <input type="date" id="departureDate" class="form-control border-start-0 bg-light" required>
+                </div>
+              </div>
+
+              <!-- Arrival Date -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Arrival Date</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-calendar-check text-muted"></i></span>
+                  <input type="date" id="arrivalDate" class="form-control border-start-0 bg-light" required>
+                </div>
+              </div>
+
+              <!-- Seat Class -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Seat Class</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-award text-muted"></i></span>
+                  <select id="ticketClass" class="form-select border-start-0 bg-light" required>
+                    <option value="">Select Class</option>
+                    <option value="economy">Economy ($100)</option>
+                    <option value="business">Business ($200)</option>
+                    <option value="first">First ($400)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Meal Preference -->
+              <div class="col-md-6">
+                <label class="form-label fw-medium text-dark">Meal Preference</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-egg-fried text-muted"></i></span>
+                  <select id="meal" class="form-select border-start-0 bg-light">
+                    <option value="">Select Meal</option>
+                    <option value="veg">Vegetarian ($10)</option>
+                    <option value="nonveg">Non-Vegetarian ($15)</option>
+                    <option value="vegan">Vegan ($12)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-12">
+                <label class="form-label fw-medium text-dark">Email Address</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                  <input type="email" class="form-control border-start-0 bg-light" placeholder="john.doe@email.com" required>
+                </div>
+              </div>
+
+              <!-- Passport Number -->
+              <div class="col-12">
+                <label class="form-label fw-medium text-dark">Passport Number</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0"><i class="bi bi-pass text-muted"></i></span>
+                  <input type="text" class="form-control border-start-0 bg-light" placeholder="Passport Number" required>
+                </div>
+              </div>
+
+              <!-- Additional Options -->
+              <div class="col-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="insurance">
+                  <label for="insurance" class="form-check-label text-dark">Add Travel Insurance ($20)</label>
+                </div>
+              </div>
+
+              <!-- Seat Selection -->
+              <div class="col-12">
+                <label class="form-label fw-medium text-dark">Select Your Seat</label>
+                <div id="seats" class="d-flex flex-wrap gap-2 p-3 bg-light rounded"></div>
+                <!-- Seat Legend -->
+                <div class="d-flex align-items-center justify-content-center gap-4 mt-2">
+                  <div class="d-flex align-items-center">
+                    <div class="seat-legend available me-1"></div>
+                    <small class="text-muted">Available</small>
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <div class="seat-legend booked me-1"></div>
+                    <small class="text-muted">Previously booked (still available)</small>
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <div class="seat-legend selected me-1"></div>
+                    <small class="text-muted">Your selection</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Price and Submit -->
+            <div class="row g-4 mt-4">
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <h4 class="fw-bold text-dark mb-0">Total Price:</h4>
+                  <h4 class="fw-bold text-success mb-0">$<span id="totalPrice">0</span></h4>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100 py-3">
+                  <i class="bi bi-credit-card me-2"></i>
+                  Proceed to Payment
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
